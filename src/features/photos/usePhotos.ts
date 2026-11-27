@@ -123,6 +123,3 @@ export const usePhotos = (options: UsePhotosOptions = {}): UsePhotosReturn => {
     refresh,
   };
 };
-
-// Need to import useAuth
-import { useAuth } from '../authentication/authService';

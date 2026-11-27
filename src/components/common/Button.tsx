@@ -1,6 +1,6 @@
 // Button Component - Primary, Secondary, Outline, Ghost variants
 
-import React from 'react';
+import React, { forwardRef } from 'react';
 import {
   TouchableOpacity,
   Text,
@@ -8,13 +8,14 @@ import {
   ViewStyle,
   TextStyle,
   ActivityIndicator,
+  TouchableOpacityProps,
 } from 'react-native';
-import { useThemeValue, semanticColors, borderRadius, createShadow } from '../../theme';
+import { useThemeValue, semanticColors, borderRadius } from '../../theme';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
-interface ButtonProps {
+interface ButtonProps extends Omit<TouchableOpacityProps, 'onPress' | 'style' | 'disabled'> {
   title: string;
   onPress: () => void;
   variant?: ButtonVariant;
@@ -117,7 +118,7 @@ const sizeStyles = (size: ButtonSize, theme: ReturnType<typeof useThemeValue>) =
   }
 };
 
-export const Button = React.forwardRef<TouchableOpacity, ButtonProps>(
+const Button = forwardRef<TouchableOpacity, ButtonProps>(
   (
     {
       title,

@@ -3,12 +3,16 @@
 import { Colors, type ColorScheme, type ColorKey } from '../constants/colors';
 import { Spacing, type SpacingKey } from '../constants/spacing';
 import { Typography, type TypographyKey } from '../constants/typography';
+import { ThemeProvider, useTheme, useThemeValue, useThemeMode } from '../contexts/ThemeContext';
 
 export type ThemeMode = 'light' | 'dark';
 
+// Use the light theme as the base type since both light and dark have the same keys
+export type ColorPalette = typeof Colors.light;
+
 export interface Theme {
   mode: ThemeMode;
-  colors: typeof Colors.light;
+  colors: ColorPalette;
   spacing: typeof Spacing;
   typography: typeof Typography;
 }
@@ -21,17 +25,15 @@ export const createTheme = (mode: ThemeMode): Theme => ({
   typography: Typography,
 });
 
-// Default themes
-export const lightTheme = createTheme('light');
-export const darkTheme = createTheme('dark');
+// Default themes - using type assertion to satisfy TypeScript
+export const lightTheme = createTheme('light') as Theme;
+export const darkTheme = createTheme('dark') as Theme;
 
-// Theme context value
-export interface ThemeContextValue {
-  theme: Theme;
-  mode: ThemeMode;
-  toggleTheme: () => void;
-  setMode: (mode: ThemeMode) => void;
-}
+// Export theme context and hooks
+export { ThemeProvider, useTheme, useThemeValue, useThemeMode };
+
+// Re-export constants
+export { Colors, Spacing, Typography };
 
 // Helper to get color with fallback
 export const getColor = (theme: Theme, key: ColorKey, fallback?: string): string => {
@@ -134,14 +136,14 @@ export const createShadow = (
   return shadows[level];
 };
 
-// Border radius helper
+// Border radius helper - explicit number types
 export const borderRadius = {
-  xs: Spacing.radiusXs,
-  sm: Spacing.radiusSm,
-  md: Spacing.radiusMd,
-  lg: Spacing.radiusLg,
-  xl: Spacing.radiusXl,
-  full: Spacing.radiusFull,
+  xs: 4,
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 24,
+  full: 9999,
 } as const;
 
 export type BorderRadiusKey = keyof typeof borderRadius;

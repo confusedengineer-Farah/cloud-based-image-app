@@ -169,10 +169,10 @@ const styles = StyleSheet.create({
     backgroundColor: 'transparent',
   },
   base: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
   },
   shimmer: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
   },
   textContainer: {
     gap: 4,

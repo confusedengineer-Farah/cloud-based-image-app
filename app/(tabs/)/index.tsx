@@ -1,6 +1,6 @@
 // Memories (Gallery) Screen - Main photo gallery
 
-import React, { useEffect, useCallback, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import {
   View,
   Text,
@@ -12,11 +12,11 @@ import {
   Image,
 } from 'react-native';
 import { Link, useRouter } from 'expo-router';
-import { useThemeValue, semanticColors, Spacing, Typography, borderRadius, createShadow } from '../../src/theme';
-import { LoadingSkeleton, SkeletonGalleryItem } from '../../src/components/common/LoadingSkeleton';
-import { EmptyGallery } from '../../src/components/common/EmptyState';
-import { Button } from '../../src/components/common/Button';
-import { usePhotos } from '../../src/features/photos/usePhotos';
+import { useThemeValue, semanticColors, Spacing, Typography } from '@/theme';
+import { LoadingSkeleton } from '@/components/common/LoadingSkeleton';
+import { EmptyGallery } from '@/components/common/EmptyState';
+import Button from '@/components/common/Button';
+import { usePhotos } from '@/features/photos/usePhotos';
 
 export default function GalleryScreen() {
   const router = useRouter();
@@ -54,7 +54,7 @@ export default function GalleryScreen() {
           styles.galleryPlaceholder,
           { backgroundColor: colors.skeletonBase(theme) },
         ]}>
-          <LoadingSkeleton width="100%" height="100%" borderRadius={borderRadius.md} />
+          <LoadingSkeleton width="100%" height="100%" borderRadius={12} />
         </View>
       )}
       {item.processingStatus !== 'READY' && (
@@ -157,12 +157,11 @@ export default function GalleryScreen() {
 
       {/* Sort Modal */}
       {showSortModal && (
-        <View style={styles.modalOverlay} onPress={() => setShowSortModal(false)}>
+        <TouchableOpacity style={styles.modalOverlay} onPress={() => setShowSortModal(false)} activeOpacity={1}>
           <View style={[
             styles.modalContent,
             { backgroundColor: colors.surface(theme) },
           ]}
-            onPress={(e) => e.stopPropagation()}
           >
             <Text style={[
               styles.modalTitle,
@@ -191,7 +190,7 @@ export default function GalleryScreen() {
               </TouchableOpacity>
             ))}
           </View>
-        </View>
+        </TouchableOpacity>
       )}
     </SafeAreaView>
   );
@@ -229,7 +228,7 @@ const styles = StyleSheet.create({
   },
   galleryItem: {
     aspectRatio: 1,
-    borderRadius: borderRadius.md,
+    borderRadius: 12,
     overflow: 'hidden',
     position: 'relative',
   },
@@ -276,13 +275,13 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   modalOverlay: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: 'rgba(0,0,0,0.5)',
     justifyContent: 'flex-end',
   },
   modalContent: {
-    borderTopLeftRadius: borderRadius.xl,
-    borderTopRightRadius: borderRadius.xl,
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
     padding: Spacing.lg,
     paddingBottom: Spacing.xl + 20, // Safe area
     gap: Spacing.xs,

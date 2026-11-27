@@ -12,10 +12,10 @@ import {
   Alert,
 } from 'react-native';
 import { Link, useRouter } from 'expo-router';
-import { useThemeValue, semanticColors, Spacing, Typography } from '../../src/theme';
-import { Button } from '../../src/components/common/Button';
-import { Input } from '../../src/components/common/Input';
-import { useAuth } from '../../src/features/authentication/authService';
+import { useThemeValue, semanticColors, Spacing, Typography } from '@/theme';
+import Button from '@/components/common/Button';
+import Input from '@/components/common/Input';
+import { useAuth } from '@/features/authentication/authService';
 
 export default function LoginScreen() {
   const router = useRouter();
@@ -327,7 +327,6 @@ const styles = StyleSheet.create({
   },
   dividerText: {
     ...Typography.styles.label,
-    whiteSpace: 'nowrap',
   },
   signUpContainer: {
     flexDirection: 'row',

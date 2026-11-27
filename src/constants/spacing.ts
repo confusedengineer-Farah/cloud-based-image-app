@@ -47,11 +47,13 @@ export const Spacing = {
   radiusLg: 16,
   radiusXl: 24,
   radiusFull: 9999,
+} as const;
 
-  // Shadows
-  shadowOffset: { width: 0, height: 2 },
-  shadowOffsetMedium: { width: 0, height: 4 },
-  shadowOffsetLarge: { width: 0, height: 8 },
+// Shadow offsets (separate to avoid type conflicts)
+export const ShadowOffsets = {
+  small: { width: 0, height: 2 },
+  medium: { width: 0, height: 4 },
+  large: { width: 0, height: 8 },
 } as const;
 
 export type SpacingKey = keyof typeof Spacing;

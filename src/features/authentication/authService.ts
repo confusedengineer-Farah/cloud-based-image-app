@@ -1,5 +1,6 @@
 // Firebase Authentication Service
 
+import React, { useState, useEffect } from 'react';
 import {
   initializeApp,
   getApps,
@@ -16,9 +17,9 @@ import {
   User,
   GoogleAuthProvider,
   signInWithCredential,
+  signInWithPopup,
   updateProfile,
   onAuthStateChanged,
-  IdTokenResult,
 } from 'firebase/auth';
 import { Platform } from 'react-native';
 import * as SecureStore from 'expo-secure-store';
@@ -149,7 +150,7 @@ class AuthService {
   async signInWithGoogle(): Promise<User> {
     if (Platform.OS === 'web') {
       const provider = new GoogleAuthProvider();
-      const result = await signInWithCredential(this.auth, provider.credential);
+      const result = await signInWithPopup(this.auth, provider);
       return result.user;
     }
 
@@ -214,11 +215,11 @@ export const authService = new AuthService();
 
 // React Hook for Auth
 export const useAuth = () => {
-  const [user, setUser] = React.useState<User | null>(authService.getCurrentUser());
-  const [loading, setLoading] = React.useState(true);
+  const [user, setUser] = useState<User | null>(authService.getCurrentUser());
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  React.useEffect(() => {
+  useEffect(() => {
     const unsubscribe = authService.onAuthStateChange((user) => {
       setUser(user);
       setLoading(false);
@@ -301,6 +302,3 @@ export const useAuth = () => {
     getStoredIdToken: authService.getStoredIdToken.bind(authService),
   };
 };
-
-// Need to import React for the hook
-import React, { useState } from 'react';

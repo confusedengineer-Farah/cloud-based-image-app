@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 import { useThemeValue, semanticColors, borderRadius } from '../../theme';
 
-interface InputProps extends Omit<TextInputProps, 'style'> {
+interface InputProps extends Omit<TextInputProps, 'style' | 'placeholderTextColor'> {
   label?: string;
   error?: string;
   helperText?: string;
@@ -24,7 +24,7 @@ interface InputProps extends Omit<TextInputProps, 'style'> {
   testID?: string;
 }
 
-export const Input = forwardRef<TextInput, InputProps>(
+const Input = forwardRef<TextInput, InputProps>(
   (
     {
       label,
@@ -36,7 +36,6 @@ export const Input = forwardRef<TextInput, InputProps>(
       inputStyle,
       labelStyle,
       testID,
-      style, // from TextInputProps
       ...props
     },
     ref
@@ -49,8 +48,6 @@ export const Input = forwardRef<TextInput, InputProps>(
       : props.editable === false
       ? colors.borderLight(theme)
       : colors.border(theme);
-
-    const focused = !hasError && colors.primary(theme);
 
     return (
       <View style={[styles.container, containerStyle]} testID={testID ? `${testID}-container` : undefined}>

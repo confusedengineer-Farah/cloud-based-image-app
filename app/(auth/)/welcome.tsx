@@ -10,9 +10,9 @@ import {
   Image,
 } from 'react-native';
 import { Link, useRouter } from 'expo-router';
-import { useThemeValue, semanticColors, Spacing, Typography } from '../../src/theme';
-import { Button } from '../../src/components/common/Button';
-import { Avatar } from '../../src/components/common/Avatar';
+import { useThemeValue, semanticColors, Spacing, Typography } from '@/theme';
+import Button from '@/components/common/Button';
+import Avatar from '@/components/common/Avatar';
 
 export default function WelcomeScreen() {
   const router = useRouter();

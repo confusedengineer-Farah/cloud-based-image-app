@@ -8,7 +8,7 @@ interface RequestOptions {
   headers?: Record<string, string>;
 }
 
-class CloudflareAPI {
+class CloudflareAPIClass {
   private baseUrl: string;
 
   constructor(baseUrl: string = API_BASE_URL) {
@@ -230,7 +230,7 @@ class CloudflareAPI {
 }
 
 // Export singleton instance
-export const CloudflareAPI = new CloudflareAPI();
+export const CloudflareAPI = new CloudflareAPIClass();
 
 // Export class for testing
-export { CloudflareAPI as CloudflareAPIClass };
+export { CloudflareAPIClass };
