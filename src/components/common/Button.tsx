@@ -158,7 +158,7 @@ const Button = forwardRef<TouchableOpacity, ButtonProps>(
 
     return (
       <TouchableOpacity
-        ref={ref}
+        ref={ref as any}
         style={containerStyle}
         onPress={isDisabled ? undefined : onPress}
         activeOpacity={isDisabled ? 1 : 0.85}

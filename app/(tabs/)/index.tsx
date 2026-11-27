@@ -54,7 +54,7 @@ export default function GalleryScreen() {
           styles.galleryPlaceholder,
           { backgroundColor: colors.skeletonBase(theme) },
         ]}>
-          <LoadingSkeleton width="100%" height="100%" borderRadius={12} />
+          <LoadingSkeleton borderRadius={12} />
         </View>
       )}
       {item.processingStatus !== 'READY' && (

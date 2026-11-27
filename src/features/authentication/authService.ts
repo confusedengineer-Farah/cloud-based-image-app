@@ -157,8 +157,11 @@ class AuthService {
     // Check if Google Play Services are available
     await GoogleSignin.hasPlayServices({ showPlayServicesUpdateDialog: true });
 
-    const { idToken } = await GoogleSignin.signIn();
-    const credential = GoogleAuthProvider.credential(idToken);
+    const { data } = await GoogleSignin.signIn();
+    if (!data || !data.idToken) {
+      throw new Error('Google sign-in failed: no ID token');
+    }
+    const credential = GoogleAuthProvider.credential(data.idToken);
     const result = await signInWithCredential(this.auth, credential);
     return result.user;
   }

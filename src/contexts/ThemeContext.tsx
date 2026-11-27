@@ -10,30 +10,29 @@ import React, {
 } from 'react';
 import { useColorScheme } from 'react-native';
 import * as SecureStore from 'expo-secure-store';
-import { Colors, Spacing, Typography } from '@/constants';
+import { Colors } from '@constants/colors';
+import { Spacing } from '@constants/spacing';
+import { Typography } from '@constants/typography';
 
-export type ThemeMode = 'light' | 'dark';
-
-export interface Theme {
-  mode: ThemeMode;
-  colors: typeof Colors.light;
-  spacing: typeof Spacing;
-  typography: typeof Typography;
-}
-
-// Create theme for a given mode
-const createTheme = (mode: ThemeMode): Theme => ({
-  mode,
-  colors: Colors[mode],
-  spacing: Spacing,
-  typography: Typography,
-});
-
-// Default themes
-const lightTheme = createTheme('light');
-const darkTheme = createTheme('dark');
+// Re-export the Theme type from theme/index
+import { Theme, ThemeMode } from '../theme';
 
 const THEME_STORAGE_KEY = 'app_theme_mode';
+
+// Default themes
+const lightTheme = {
+  mode: 'light' as ThemeMode,
+  colors: Colors.light,
+  spacing: Spacing,
+  typography: Typography,
+};
+
+const darkTheme = {
+  mode: 'dark' as ThemeMode,
+  colors: Colors.dark,
+  spacing: Spacing,
+  typography: Typography,
+};
 
 interface ThemeContextValue {
   theme: Theme;

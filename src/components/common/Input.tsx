@@ -22,6 +22,7 @@ interface InputProps extends Omit<TextInputProps, 'style' | 'placeholderTextColo
   inputStyle?: TextStyle;
   labelStyle?: TextStyle;
   testID?: string;
+  placeholderTextColor?: string;
 }
 
 const Input = forwardRef<TextInput, InputProps>(
@@ -36,6 +37,7 @@ const Input = forwardRef<TextInput, InputProps>(
       inputStyle,
       labelStyle,
       testID,
+      placeholderTextColor,
       ...props
     },
     ref
@@ -65,12 +67,12 @@ const Input = forwardRef<TextInput, InputProps>(
         <View style={[styles.inputWrapper, { borderColor }]}>
           {leftIcon && <View style={styles.iconLeft}>{leftIcon}</View>}
           <TextInput
-            ref={ref}
+            ref={ref as any}
+            placeholderTextColor={placeholderTextColor ?? colors.textTertiary(theme)}
             style={[
               styles.input,
               {
                 color: colors.textPrimary(theme),
-                placeholderTextColor: colors.textTertiary(theme),
                 backgroundColor: props.editable === false ? colors.surfaceVariant(theme) : colors.surface(theme),
               },
               inputStyle,

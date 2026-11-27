@@ -7,8 +7,8 @@ import { ThemeProvider, useTheme, useThemeValue, useThemeMode } from '../context
 
 export type ThemeMode = 'light' | 'dark';
 
-// Use the light theme as the base type since both light and dark have the same keys
-export type ColorPalette = typeof Colors.light;
+// Use a more permissive type that allows both light and dark theme colors
+export type ColorPalette = typeof Colors.light | typeof Colors.dark;
 
 export interface Theme {
   mode: ThemeMode;
@@ -25,9 +25,9 @@ export const createTheme = (mode: ThemeMode): Theme => ({
   typography: Typography,
 });
 
-// Default themes - using type assertion to satisfy TypeScript
-export const lightTheme = createTheme('light') as Theme;
-export const darkTheme = createTheme('dark') as Theme;
+// Default themes
+export const lightTheme = createTheme('light');
+export const darkTheme = createTheme('dark');
 
 // Export theme context and hooks
 export { ThemeProvider, useTheme, useThemeValue, useThemeMode };
