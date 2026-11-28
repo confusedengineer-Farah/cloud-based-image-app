@@ -119,3 +119,9 @@ export const useThemeMode = (): ThemeMode => {
   const { mode } = useTheme();
   return mode;
 };
+
+// Hook to get mode and setter
+export const useThemeModeState = (): { mode: ThemeMode; setMode: (mode: ThemeMode) => void } => {
+  const { mode, setMode } = useTheme();
+  return { mode, setMode };
+};

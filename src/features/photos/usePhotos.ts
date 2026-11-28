@@ -4,7 +4,7 @@ import { useState, useCallback, useEffect } from 'react';
 import { useAuth } from '../authentication/authService';
 import { CloudflareAPI } from '../../services/cloudflare/apiClient';
 
-interface Photo {
+export interface Photo {
   photoId: string;
   uploaderUid: string;
   uploaderName: string;
@@ -49,6 +49,13 @@ export const usePhotos = (options: UsePhotosOptions = {}): UsePhotosReturn => {
   const [sortOrder, setSortOrder] = useState<'newest' | 'oldest'>('newest');
 
   const fetchPhotos = useCallback(async (isRefresh = false, loadMoreCursor?: string) => {
+    if (!groupId) {
+      setPhotos([]);
+      setLoading(false);
+      setRefreshing(false);
+      return;
+    }
+
     try {
       const token = await getIdToken();
       if (!token) {
@@ -110,6 +117,14 @@ export const usePhotos = (options: UsePhotosOptions = {}): UsePhotosReturn => {
     setHasMore(true);
     fetchPhotos(true);
   }, [sortOrder, fetchPhotos]);
+
+  // Refetch when groupId changes
+  useEffect(() => {
+    setPhotos([]);
+    setCursor(null);
+    setHasMore(true);
+    fetchPhotos(true);
+  }, [groupId, fetchPhotos]);
 
   return {
     photos,

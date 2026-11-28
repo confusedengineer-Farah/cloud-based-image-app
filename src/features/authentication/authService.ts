@@ -291,6 +291,28 @@ export const useAuth = () => {
     }
   };
 
+  const updateDisplayName = async (name: string) => {
+    setError(null);
+    try {
+      await authService.updateDisplayName(name);
+    } catch (err: any) {
+      setError(err.message);
+      throw err;
+    }
+  };
+
+  const sendVerificationEmail = async () => {
+    setError(null);
+    try {
+      await authService.sendVerificationEmail();
+    } catch (err: any) {
+      setError(err.message);
+      throw err;
+    }
+  };
+
+  const isEmailVerified = () => authService.isEmailVerified();
+
   return {
     user,
     loading,
@@ -300,7 +322,9 @@ export const useAuth = () => {
     signInWithGoogle,
     signOut,
     sendPasswordReset,
-    isEmailVerified: authService.isEmailVerified(),
+    updateDisplayName,
+    sendVerificationEmail,
+    isEmailVerified,
     getIdToken: authService.getIdToken.bind(authService),
     getStoredIdToken: authService.getStoredIdToken.bind(authService),
   };
